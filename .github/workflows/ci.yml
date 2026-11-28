@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate the parser
+        run: npx -y tree-sitter-cli@0.25.10 generate
+      - name: Check that src/ is up to date
+        run: git diff --exit-code -- src/
+      - name: Run the corpus tests
+        run: npx -y tree-sitter-cli@0.25.10 test

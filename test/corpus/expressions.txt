@@ -1,0 +1,311 @@
+================================================================================
+Calls, method chains and colon chains
+================================================================================
+
+defn abbreviate(phrase):
+  phrase:str/upper-case
+    .re-seq(/[A-Z']+/)
+    .map(first):join
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (chain_call
+          (call
+            (member_expression
+              (call
+                (member_expression
+                  (chain_call
+                    (identifier)
+                    (identifier))
+                  (identifier))
+                (arguments
+                  (regex)))
+              (identifier))
+            (arguments
+              (identifier)))
+          (identifier))))))
+
+================================================================================
+Postfix operators and lookups
+================================================================================
+
+defn find(array value):
+  mid =: array.#.--.quot(2)
+  item =: array.$mid
+  first =: array.0
+  =>: mid.++ + item
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier)
+        (identifier))
+      (block
+        (block_mapping
+          (assignment
+            (identifier)
+            (operator)
+            (call
+              (member_expression
+                (postfix_expression
+                  (postfix_expression
+                    (identifier)
+                    (operator))
+                  (operator))
+                (identifier))
+              (arguments
+                (number))))
+          (assignment
+            (identifier)
+            (operator)
+            (member_expression
+              (identifier)
+              (variable
+                (identifier))))
+          (assignment
+            (identifier)
+            (operator)
+            (member_expression
+              (identifier)
+              (number)))
+          (pair
+            (key)
+            (binary_expression
+              (postfix_expression
+                (identifier)
+                (operator))
+              (operator)
+              (identifier))))))))
+
+================================================================================
+Infix and operator-first parentheses
+================================================================================
+
+defn leap-year(year):
+  ((year % 4) == 0) && (((year % 100) != 0) || ((year % 400) == 0))
+
+defn square-root(r):
+  (== (* r r) 4)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (binary_expression
+          (parenthesized_expression
+            (binary_expression
+              (parenthesized_expression
+                (binary_expression
+                  (identifier)
+                  (operator)
+                  (number)))
+              (operator)
+              (number)))
+          (operator)
+          (parenthesized_expression
+            (binary_expression
+              (parenthesized_expression
+                (binary_expression
+                  (parenthesized_expression
+                    (binary_expression
+                      (identifier)
+                      (operator)
+                      (number)))
+                  (operator)
+                  (number)))
+              (operator)
+              (parenthesized_expression
+                (binary_expression
+                  (parenthesized_expression
+                    (binary_expression
+                      (identifier)
+                      (operator)
+                      (number)))
+                  (operator)
+                  (number))))))))
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (parenthesized_expression
+          (operator)
+          (parenthesized_expression
+            (operator)
+            (identifier)
+            (identifier))
+          (number))))))
+
+================================================================================
+Key ending in an operator
+================================================================================
+
+defn leap-year(year):
+  (year % 400).! ||:
+    (year % 4).! &&
+    (year % 100).gt(0)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (binary_expression
+                (postfix_expression
+                  (parenthesized_expression
+                    (binary_expression
+                      (identifier)
+                      (operator)
+                      (number)))
+                  (operator))
+                (operator)))
+            (block
+              (binary_expression
+                (postfix_expression
+                  (parenthesized_expression
+                    (binary_expression
+                      (identifier)
+                      (operator)
+                      (number)))
+                  (operator))
+                (operator)
+                (call
+                  (member_expression
+                    (parenthesized_expression
+                      (binary_expression
+                        (identifier)
+                        (operator)
+                        (number)))
+                    (identifier))
+                  (arguments
+                    (number)))))))))))
+
+================================================================================
+Anonymous functions and splats
+================================================================================
+
+defn equilateral(sides):
+  head *tail =: sides
+  =>: sides.every?(\(_ > 0)) && eq(sides*)
+
+defn digits(s):
+  s.map(\(_ - \\0)).str(*)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (assignment
+            (identifier)
+            (splat
+              (identifier))
+            (operator)
+            (identifier))
+          (pair
+            (key)
+            (binary_expression
+              (call
+                (member_expression
+                  (identifier)
+                  (identifier))
+                (arguments
+                  (anonymous_function
+                    (binary_expression
+                      (identifier)
+                      (operator)
+                      (number)))))
+              (operator)
+              (call
+                (identifier)
+                (arguments
+                  (identifier))))))))
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (call
+          (member_expression
+            (call
+              (member_expression
+                (identifier)
+                (identifier))
+              (arguments
+                (anonymous_function
+                  (binary_expression
+                    (identifier)
+                    (operator)
+                    (character)))))
+            (identifier))
+          (arguments
+            (splat)))))))
+
+================================================================================
+Expression over several lines in brackets
+================================================================================
+
+defn aux(s1 s2 queue):
+  aux(s1 s2 ((tail || []) + [
+    [s1 0] , [0 s2]
+  ]))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier)
+        (identifier)
+        (identifier))
+      (block
+        (call
+          (identifier)
+          (arguments
+            (identifier)
+            (identifier)
+            (parenthesized_expression
+              (binary_expression
+                (parenthesized_expression
+                  (binary_expression
+                    (identifier)
+                    (operator)
+                    (vector)))
+                (operator)
+                (vector
+                  (vector
+                    (identifier)
+                    (number))
+                  (vector
+                    (number)
+                    (identifier)))))))))))

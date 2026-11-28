@@ -1,0 +1,284 @@
+================================================================================
+cond and case
+================================================================================
+
+defn response(hey-bob):
+  cond:
+    s.!: 'Fine. Be that way!'
+    shouting && question: "Calm down, I know what I'm doing!"
+    else: 'Whatever.'
+
+defn translate(codon):
+  case codon:
+    ('AUG' ) :: Methionine
+    else     :: INVALID
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier))
+            (block
+              (block_mapping
+                (pair
+                  (key
+                    (postfix_expression
+                      (identifier)
+                      (operator)))
+                  (string))
+                (pair
+                  (key
+                    (binary_expression
+                      (identifier)
+                      (operator)
+                      (identifier)))
+                  (string))
+                (pair
+                  (key
+                    (identifier))
+                  (string))))))))
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier)
+              (identifier))
+            (block
+              (block_mapping
+                (pair
+                  (key
+                    (parenthesized_expression
+                      (string)))
+                  (plain_scalar))
+                (pair
+                  (key
+                    (identifier))
+                  (plain_scalar))))))))))
+
+================================================================================
+if with branches on separate lines
+================================================================================
+
+defn bank(bal):
+  if bal == 'closed':
+    die('account not open')
+    'closed'
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier)
+              (binary_expression
+                (identifier)
+                (operator)
+                (string)))
+            (block
+              (call
+                (identifier)
+                (arguments
+                  (string)))
+              (string))))))))
+
+================================================================================
+loop and recur
+================================================================================
+
+defn steps(number):
+  loop num number, steps 0:
+    cond:
+      num == 1  : steps
+      num:even? : recur(num.div(2) steps.++)
+      else      : recur(num.mul(3).++ steps.++)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier)
+              (identifier)
+              (identifier)
+              (identifier)
+              (number))
+            (block
+              (block_mapping
+                (pair
+                  (key
+                    (identifier))
+                  (block
+                    (block_mapping
+                      (pair
+                        (key
+                          (binary_expression
+                            (identifier)
+                            (operator)
+                            (number)))
+                        (identifier))
+                      (pair
+                        (key
+                          (chain_call
+                            (identifier)
+                            (identifier)))
+                        (call
+                          (identifier)
+                          (arguments
+                            (call
+                              (member_expression
+                                (identifier)
+                                (identifier))
+                              (arguments
+                                (number)))
+                            (postfix_expression
+                              (identifier)
+                              (operator)))))
+                      (pair
+                        (key
+                          (identifier))
+                        (call
+                          (identifier)
+                          (arguments
+                            (postfix_expression
+                              (call
+                                (member_expression
+                                  (identifier)
+                                  (identifier))
+                                (arguments
+                                  (number)))
+                              (operator))
+                            (postfix_expression
+                              (identifier)
+                              (operator))))))))))))))))
+
+================================================================================
+Explicit keys
+================================================================================
+
+defn annotate(garden):
+  list =:
+    ? for x [-1 0 1],
+          y [-1 0 1]
+        :when garden
+          .get(x)
+          .eq(\\*)
+    : 1
+  =>: list
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (assignment
+            (identifier)
+            (operator)
+            (block
+              (block_mapping
+                (explicit_pair
+                  (key
+                    (identifier)
+                    (identifier)
+                    (vector
+                      (number)
+                      (number)
+                      (number))
+                    (identifier)
+                    (vector
+                      (number)
+                      (number)
+                      (number))
+                    (keyword)
+                    (call
+                      (member_expression
+                        (call
+                          (member_expression
+                            (identifier)
+                            (identifier))
+                          (arguments
+                            (identifier)))
+                        (identifier))
+                      (arguments
+                        (character))))
+                  (number)))))
+          (pair
+            (key)
+            (identifier)))))))
+
+================================================================================
+Explicit key with a mapping value
+================================================================================
+
+defn move(robot instructions):
+  ? loop
+      [instruction *instructions] instructions
+  : if instruction:
+      recur instructions: robot
+      else: robot
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier)
+        (identifier))
+      (block
+        (block_mapping
+          (explicit_pair
+            (key
+              (identifier)
+              (vector
+                (identifier)
+                (splat
+                  (identifier)))
+              (identifier))
+            (block_mapping
+              (pair
+                (key
+                  (identifier)
+                  (identifier))
+                (block
+                  (block_mapping
+                    (pair
+                      (key
+                        (identifier)
+                        (identifier))
+                      (identifier))
+                    (pair
+                      (key
+                        (identifier))
+                      (identifier))))))))))))

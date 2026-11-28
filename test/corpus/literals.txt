@@ -1,0 +1,225 @@
+================================================================================
+Numbers, strings and characters
+================================================================================
+
+!YS-v0
+
+secs =: 365.25 * 24 * 60 * 60
+offsets =: [-1 0 1]
+name =: 'Hello, World!'
+greeting =: "One for $(name || 'you'), one for me."
+letters =: \\A .. \\Z
+space =: \\space
+nothing =: nil
+yes =: true
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (tag)
+  (block_mapping
+    (assignment
+      (identifier)
+      (operator)
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (number)
+            (operator)
+            (number))
+          (operator)
+          (number))
+        (operator)
+        (number)))
+    (assignment
+      (identifier)
+      (operator)
+      (vector
+        (number)
+        (number)
+        (number)))
+    (assignment
+      (identifier)
+      (operator)
+      (string))
+    (assignment
+      (identifier)
+      (operator)
+      (string))
+    (assignment
+      (identifier)
+      (operator)
+      (binary_expression
+        (character)
+        (operator)
+        (character)))
+    (assignment
+      (identifier)
+      (operator)
+      (character))
+    (assignment
+      (identifier)
+      (operator)
+      (nil))
+    (assignment
+      (identifier)
+      (operator)
+      (boolean))))
+
+================================================================================
+Regexes
+================================================================================
+
+defn clean(phrase):
+  s =: phrase.replace(/[+() .-]/)
+             .replace(/^1(?=.{10}$)/)
+  =>: s / 2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (assignment
+            (identifier)
+            (operator)
+            (call
+              (member_expression
+                (call
+                  (member_expression
+                    (identifier)
+                    (identifier))
+                  (arguments
+                    (regex)))
+                (identifier))
+              (arguments
+                (regex))))
+          (pair
+            (key)
+            (binary_expression
+              (identifier)
+              (operator)
+              (number))))))))
+
+================================================================================
+Multi-line regex
+================================================================================
+
+defn translate(phrase):
+  replace phrase:
+    /(?x)
+      ([^aeioquxy\s]*
+       (?:qu|q|x|y)?)
+      ([aeiouxy]\w*)/
+    "$2$1ay"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier)
+              (identifier))
+            (block
+              (regex)
+              (string))))))))
+
+================================================================================
+Collections
+================================================================================
+
+dirs =: qw(north east south west)
+robot =: -{'position' position 'direction' direction}
+first-ten =: -[''] + qw(I II III)
+counts =: \{1}
+x =: +[k:lc v:I]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (assignment
+      (identifier)
+      (operator)
+      (call
+        (identifier)
+        (arguments
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier))))
+    (assignment
+      (identifier)
+      (operator)
+      (map
+        (string)
+        (identifier)
+        (string)
+        (identifier)))
+    (assignment
+      (identifier)
+      (operator)
+      (binary_expression
+        (vector
+          (string))
+        (operator)
+        (call
+          (identifier)
+          (arguments
+            (identifier)
+            (identifier)
+            (identifier)))))
+    (assignment
+      (identifier)
+      (operator)
+      (set
+        (number)))
+    (assignment
+      (identifier)
+      (operator)
+      (vector
+        (chain_call
+          (identifier)
+          (identifier))
+        (chain_call
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Block scalars
+================================================================================
+
+defn- verse(num): |
+  $uc1(bottles(num)) hanging on the wall,
+  There'll be $bottles(num.--) hanging on the wall.
+
+defn- bottles(num):
+  num
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block_scalar))
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (identifier)))))

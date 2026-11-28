@@ -1,0 +1,203 @@
+================================================================================
+Function definitions
+================================================================================
+
+!YS-v0
+
+defn hello(): 'Hello, World!'
+
+defn- refrom([v ks]):
+  mapcat _ ks:
+    fn(k): +[k:lc v:I]
+
+defn rotate(text shift-key):
+  defn cmap(l):
+    zipmap l: shift-key.drop(l:cycle)
+  =>: text.escape(cmap(\\A .. \\Z))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (tag)
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters)
+      (string))
+    (function_definition
+      (identifier)
+      (parameters
+        (vector
+          (identifier)
+          (identifier)))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier)
+              (identifier)
+              (identifier))
+            (block
+              (block_mapping
+                (anonymous_function_definition
+                  (parameters
+                    (identifier))
+                  (vector
+                    (chain_call
+                      (identifier)
+                      (identifier))
+                    (chain_call
+                      (identifier)
+                      (identifier))))))))))
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier)
+        (identifier))
+      (block
+        (block_mapping
+          (function_definition
+            (identifier)
+            (parameters
+              (identifier))
+            (block
+              (block_mapping
+                (pair
+                  (key
+                    (identifier)
+                    (identifier))
+                  (call
+                    (member_expression
+                      (identifier)
+                      (identifier))
+                    (arguments
+                      (chain_call
+                        (identifier)
+                        (identifier))))))))
+          (pair
+            (key)
+            (call
+              (member_expression
+                (identifier)
+                (identifier))
+              (arguments
+                (call
+                  (identifier)
+                  (arguments
+                    (binary_expression
+                      (character)
+                      (operator)
+                      (character))))))))))))
+
+================================================================================
+Function with several arities
+================================================================================
+
+defn spiral-matrix:
+  (size):
+    spiral-matrix(1 size size)
+  (start width height):
+    width
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (block
+        (block_mapping
+          (pair
+            (key
+              (parenthesized_expression
+                (identifier)))
+            (block
+              (call
+                (identifier)
+                (arguments
+                  (number)
+                  (identifier)
+                  (identifier)))))
+          (pair
+            (key
+              (parenthesized_expression
+                (identifier)
+                (identifier)
+                (identifier)))
+            (block
+              (identifier))))))))
+
+================================================================================
+Anonymous function keys
+================================================================================
+
+defn isogram(phrase):
+  reduce _ set(nil) phrase:lc:
+    fn [acc c]:
+      acc.conj(c)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier)
+              (identifier)
+              (call
+                (identifier)
+                (arguments
+                  (nil)))
+              (chain_call
+                (identifier)
+                (identifier)))
+            (block
+              (block_mapping
+                (anonymous_function_definition
+                  (parameters
+                    (identifier)
+                    (identifier))
+                  (block
+                    (call
+                      (member_expression
+                        (identifier)
+                        (identifier))
+                      (arguments
+                        (identifier)))))))))))))
+
+================================================================================
+Tag on the value
+================================================================================
+
+defn egg-count(number): !:count
+  (bit-test + number).filter(0 .. 31)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (tag)
+      (block
+        (call
+          (member_expression
+            (parenthesized_expression
+              (binary_expression
+                (identifier)
+                (operator)
+                (identifier)))
+            (identifier))
+          (arguments
+            (binary_expression
+              (number)
+              (operator)
+              (number))))))))

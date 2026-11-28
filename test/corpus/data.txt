@@ -1,0 +1,184 @@
+================================================================================
+Data mappings
+================================================================================
+
+factors =::
+  Mercury : 0.2408467
+  Venus   : 0.61519726
+
+dir =::
+  north :: \(update _ 'y' inc)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (assignment
+      (identifier)
+      (operator)
+      (block
+        (block_mapping
+          (pair
+            (key
+              (plain_scalar))
+            (plain_scalar))
+          (pair
+            (key
+              (plain_scalar))
+            (plain_scalar)))))
+    (assignment
+      (identifier)
+      (operator)
+      (block
+        (block_mapping
+          (pair
+            (key
+              (plain_scalar))
+            (anonymous_function
+              (identifier)
+              (identifier)
+              (string)
+              (identifier))))))))
+
+================================================================================
+Data sequences
+================================================================================
+
+barn =::
+- fly: I don't know why she swallowed the fly. Perhaps she'll die.
+- spider: It wriggled and jiggled and tickled inside her.
+
+allergens =:
+  zipmap _ range()::
+  - eggs
+  - peanuts
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (assignment
+      (identifier)
+      (operator)
+      (block
+        (block_sequence
+          (sequence_item
+            (block_mapping
+              (pair
+                (key
+                  (plain_scalar))
+                (plain_scalar))))
+          (sequence_item
+            (block_mapping
+              (pair
+                (key
+                  (plain_scalar))
+                (plain_scalar)))))))
+    (assignment
+      (identifier)
+      (operator)
+      (block
+        (block_mapping
+          (pair
+            (key
+              (identifier)
+              (identifier)
+              (call
+                (identifier)
+                (arguments)))
+            (block
+              (block_sequence
+                (sequence_item
+                  (plain_scalar))
+                (sequence_item
+                  (plain_scalar))))))))))
+
+================================================================================
+Nested sequences
+================================================================================
+
+test::
+- name: Single row
+  want:
+  - - 1
+    - 2
+  - 1*1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_mapping
+    (pair
+      (key
+        (identifier))
+      (block
+        (block_sequence
+          (sequence_item
+            (block_mapping
+              (pair
+                (key
+                  (plain_scalar))
+                (plain_scalar))
+              (pair
+                (key
+                  (plain_scalar))
+                (block
+                  (block_sequence
+                    (sequence_item
+                      (block_sequence
+                        (sequence_item
+                          (plain_scalar))
+                        (sequence_item
+                          (plain_scalar))))
+                    (sequence_item
+                      (plain_scalar))))))))))))
+
+================================================================================
+Comments
+================================================================================
+
+#!/usr/bin/env ys-0
+
+# Direction mappings
+next =::
+  # north turns east
+  north: east
+
+defn is-silence(text):
+  # Trim first
+  =>: text.trim() == ""  # empty
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (block_mapping
+    (assignment
+      (identifier)
+      (operator)
+      (comment)
+      (block
+        (block_mapping
+          (pair
+            (key
+              (plain_scalar))
+            (plain_scalar)))))
+    (function_definition
+      (identifier)
+      (parameters
+        (identifier))
+      (comment)
+      (block
+        (block_mapping
+          (pair
+            (key)
+            (binary_expression
+              (call
+                (member_expression
+                  (identifier)
+                  (identifier))
+                (arguments))
+              (operator)
+              (string))))
+        (comment)))))
